@@ -1,0 +1,141 @@
+# ------------------  INPUTS TO MAIN PROGRAM  -------------------
+remora.max_step = 60480
+
+# PROBLEM SIZE & GEOMETRY
+remora.prob_lo     =   0.       0.  -20.
+remora.prob_hi     =   80000.  100000.       0.
+
+#                          Lm, Mm, N
+remora.n_cell           =  38  48  32
+
+remora.omp_tile_size = 8 8 32
+amr.blocking_factor_z = 32
+
+amr.n_error_buf_x  = 3
+amr.n_error_buf_y  = 3
+
+amr.max_level      = 1       # maximum level number allowed
+amr.ref_ratio_vect = 3 3 1
+amr.regrid_int = 50
+
+remora.refinement_indicators = mouth # front
+remora.coupling_type = "TwoWay"
+
+remora.mouth.max_level=1
+remora.mouth.in_box_hi = 40000 75000
+remora.mouth.in_box_lo = 34000 65000
+remora.mouth.start_time = 100.
+
+# remora.front.max_level=1
+# remora.front.adjacent_difference_greater = 5.0
+# remora.front.field_name = salt
+# remora.front.start_time = 100.
+
+remora.init_l0int_h =true
+remora.init_l0int_T =true
+
+remora.is_periodic = 0 0 0
+remora.boundary_per_variable = true
+
+#                        West          South         East      North
+remora.bc.temp.type   =  slipwall  outflow outflow outflow
+remora.bc.salt.type   =  slipwall  outflow outflow outflow
+remora.bc.scalar.type =  slipwall  outflow outflow outflow
+remora.bc.u.type      =  slipwall  outflow outflow outflow
+remora.bc.v.type      =  slipwall  outflow outflow outflow
+remora.bc.w.type      =  slipwall  outflow outflow outflow
+
+remora.bc.tke.type    =  slipwall  outflow outflow outflow
+
+remora.bc.ubar.type   =  slipwall  outflow outflow outflow
+remora.bc.vbar.type   =  slipwall  outflow outflow outflow
+remora.bc.zeta.type   =  slipwall  outflow outflow outflow
+
+# remora.bc.ubar.type   =  flather       flather  slipwall  flather
+# remora.bc.vbar.type   =  flather       flather  slipwall  flather
+# remora.bc.zeta.type   =  chapman       chapman  slipwall  chapman
+
+# TIME STEP CONTROL
+remora.fixed_dt            = 10.0 # Timestep size (seconds)
+remora.fixed_ndtfast_ratio = 30 # Baratropic timestep size (seconds)
+
+# DIAGNOSTICS & VERBOSITY
+remora.sum_interval  = 1       # timesteps between integrated/max quantities, if remora.v > 0
+remora.v             = 0       # verbosity in REMORA.cpp (0: none, 1: integrated quantities, etc, 2: print boxes)
+
+# CHECKPOINT FILES
+remora.check_file      = chk        # root name of checkpoint file
+remora.check_int       = -57600      # number of timesteps between checkpoints
+
+# PLOTFILES
+remora.plot_file     = ocean_out/plt        # prefix of plotfile name
+remora.plot_int      = 360         # number of timesteps between plotfiles
+remora.plot_vars     = salt temp x_velocity y_velocity z_velocity
+remora.plotfile_type = amrex
+
+# SOLVER CHOICE
+remora.tracer_horizontal_advection_scheme = "upstream3" # upstream3 or centered4
+
+# whether we're doing the traditional or modified dogbone problem
+# remora.prob.traditional=1
+
+remora.vertical_mixing_type = gls
+remora.gls_P = 3.0
+remora.gls_M = 1.5
+remora.gls_N = -1.0
+remora.gls_Kmin = 7.6e-6
+remora.gls_Pmin = 1.0e-12
+
+remora.gls_cmu0 = 0.5477
+remora.gls_c1 = 1.44
+remora.gls_c2 = 1.92
+remora.gls_c3m = -0.4
+remora.gls_c3p = 1.0
+remora.gls_sigk = 1.0
+remora.gls_sigp = 1.3
+
+remora.Zob = 0.002
+remora.Zos = 0.002
+
+# turbulence closure parameters
+remora.Akk_bak = 5.0e-6
+remora.Akp_bak = 5.0e-6
+
+remora.Akv_bak = 1.0e-5
+remora.Akt_bak = 1e-6
+
+
+remora.use_coriolis  = true
+remora.coriolis_type = "beta_plane"
+remora.coriolis_f0 = 1.0e-4
+remora.coriolis_beta = 0.0
+
+remora.theta_s = 3.0
+remora.theta_b = 0.1
+remora.tcline = 5
+
+remora.flat_bathymetry = false
+
+remora.bottom_stress_type = "quadratic"
+remora.rdrag2 = 3.0e-3
+
+# amrex.fpe_trap_invalid = true
+
+# PROBLEM PARAMETERS (optional)
+remora.R0    = 1027.0  # background density value (Kg/m3) used in Linear Equation of State
+remora.S0    = 35.0    # background salinity (nondimensional) constant
+remora.T0    = 10.0    # background potential temperature (Celsius) constant
+remora.Tcoef = 0  # linear equation of state parameter (1/Celsius)
+remora.Scoef = 7.6e-4     # linear equation of state parameter (nondimensional)
+remora.rho0  = 1025.0  # Mean density (Kg/m3) used when Boussinesq approx is inferred
+
+remora.ic_type       = "analytic"
+remora.smflux_type   = "analytic"
+remora.mask_type     = "analytic"
+# remora.nc_grid_file_0   = "ocean_grd.nc"
+# remora.nc_init_file_0   = "ocean_ini.nc"
+
+remora.do_rivers = true
+remora.nc_river_file    = "river.nc"
+
+remora.v = 1

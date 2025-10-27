@@ -1,0 +1,54 @@
+# Build artifacts
+*.o
+*.mod
+*.a
+*.so
+*.dylib
+*.exe
+REMORA3d.ex
+REMORA3d.exe
+
+# Output directories and files
+ocean_out/
+plt*/
+chk*/
+*.out
+*.log
+
+# AMReX specific
+bl_prof/
+bl_prof.*/
+
+# Compiler and build system
+.depend
+*.d
+*.make
+*.tmp
+
+# OS specific
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor specific
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.sublime-*
+
+# Python (if any post-processing scripts)
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
