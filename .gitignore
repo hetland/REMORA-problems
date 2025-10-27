@@ -5,11 +5,11 @@
 *.so
 *.dylib
 *.exe
-REMORA3d.ex
-REMORA3d.exe
+REMORA3d*.ex
+REMORA3d*.exe
 
 # Output directories and files
-ocean_out/
+ocean_*/
 plt*/
 chk*/
 *.out
